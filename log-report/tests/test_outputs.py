@@ -49,12 +49,36 @@ def _load_report() -> dict[str, object]:
     return report
 
 
-def test_report_structure_and_values():
+def test_valid_json():
+    """Valid JSON."""
+    _load_report()
+
+
+def test_exact_keys():
+    """Exactly the required keys."""
+    report = _load_report()
+    assert set(report) == EXPECTED_KEYS, f"expected keys {sorted(EXPECTED_KEYS)}"
+
+
+def test_total_requests():
+    """Correct total_requests."""
     report = _load_report()
     expected = _expected_report()
-
-    assert set(report) == EXPECTED_KEYS, f"expected keys {sorted(EXPECTED_KEYS)}"
     assert isinstance(report["total_requests"], int), "total_requests must be an integer"
+    assert report["total_requests"] == expected["total_requests"]
+
+
+def test_unique_ips():
+    """Correct unique_ips."""
+    report = _load_report()
+    expected = _expected_report()
     assert isinstance(report["unique_ips"], int), "unique_ips must be an integer"
+    assert report["unique_ips"] == expected["unique_ips"]
+
+
+def test_top_path():
+    """Correct top_path."""
+    report = _load_report()
+    expected = _expected_report()
     assert isinstance(report["top_path"], str), "top_path must be a string"
-    assert report == expected
+    assert report["top_path"] == expected["top_path"]
